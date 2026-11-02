@@ -21,9 +21,16 @@ fun getGitCommitCount(): Int {
     }
 }
 
-val versionMajor = 1
-val versionMinor = 0
-val versionPatch = 1
+val versionPropertiesFile = rootProject.file("version.properties")
+val versionProps = Properties().apply {
+    if (versionPropertiesFile.exists()) {
+        load(FileInputStream(versionPropertiesFile))
+    }
+}
+
+val versionMajor = versionProps.getProperty("phone.versionMajor", "1").toInt()
+val versionMinor = versionProps.getProperty("phone.versionMinor", "0").toInt()
+val versionPatch = versionProps.getProperty("phone.versionPatch", "1").toInt()
 val commitCount = getGitCommitCount()
 
 val computedVersionName = "$versionMajor.$versionMinor.$versionPatch.$commitCount"
@@ -128,6 +135,20 @@ android {
         jniLibs.useLegacyPackaging = true
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+
+    applicationVariants.all {
+        val variant = this
+        variant.outputs.all {
+            val output = this as? com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            val baseName = "AlphaPro-Phone-v${variant.versionName}"
+            val fileName = if (variant.buildType.name == "release") {
+                "$baseName.apk"
+            } else {
+                "$baseName-${variant.buildType.name}.apk"
+            }
+            output?.outputFileName = fileName
         }
     }
 }

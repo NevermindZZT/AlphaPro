@@ -21,13 +21,22 @@ fun getGitCommitCount(): Int {
     }
 }
 
-val versionMajor = 1
-val versionMinor = 0
-val versionPatch = 1
+val versionPropertiesFile = rootProject.file("version.properties")
+val versionProps = Properties().apply {
+    if (versionPropertiesFile.exists()) {
+        load(FileInputStream(versionPropertiesFile))
+    }
+}
+
+val wearVersionMajor = versionProps.getProperty("wear.versionMajor", "1").toInt()
+val wearVersionMinor = versionProps.getProperty("wear.versionMinor", "0").toInt()
+val wearVersionPatch = versionProps.getProperty("wear.versionPatch", "0").toInt()
 val commitCount = getGitCommitCount()
 
-val computedVersionName = "$versionMajor.$versionMinor.$versionPatch.$commitCount"
-val computedVersionCode = versionMajor * 100_00_0000 + versionMinor * 100_0000 + versionPatch * 10000 + commitCount
+val computedVersionName = "$wearVersionMajor.$wearVersionMinor.$wearVersionPatch.$commitCount"
+// Format: Type(2 for Wear) 00(Major) 00(Minor) 0000(Patch+Commit) -> 201000023
+// Type Prefix: 2 (Wearable) ensures it never collides with Phone's Type 1
+val computedVersionCode = 2 * 100_00_0000 + wearVersionMajor * 100_0000 + wearVersionMinor * 10000 + wearVersionPatch * 1000 + commitCount
 
 android {
     namespace = "com.letter.alphapro.wear"
@@ -81,6 +90,11 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        debug {
+            if (hasReleaseKey) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
     }
 
     compileOptions {
@@ -97,6 +111,20 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+
+    applicationVariants.all {
+        val variant = this
+        variant.outputs.all {
+            val output = this as? com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            val baseName = "AlphaPro-Wear-v${variant.versionName}"
+            val fileName = if (variant.buildType.name == "release") {
+                "$baseName.apk"
+            } else {
+                "$baseName-${variant.buildType.name}.apk"
+            }
+            output?.outputFileName = fileName
         }
     }
 }
