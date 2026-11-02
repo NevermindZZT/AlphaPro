@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">AlphaPro Remote</string>
+    <string name="wear_status_disconnected">Disconnected</string>
+    <string name="wear_status_connecting">Connecting…</string>
+    <string name="wear_status_connected">Connected</string>
+    <string name="wear_status_scanning">Scanning…</string>
+    <string name="wear_status_ready">Ready</string>
+
+    <string name="wear_btn_shutter">SHUTTER</string>
+    <string name="wear_btn_focus">FOCUS</string>
+    <string name="wear_btn_record_start">REC</string>
+    <string name="wear_btn_record_stop">STOP</string>
+    <string name="wear_btn_connect">Connect</string>
+    <string name="wear_btn_disconnect">Disconnect</string>
+    <string name="wear_btn_scan">Scan Cameras</string>
+
+    <string name="wear_gps_status_disabled">GPS Off</string>
+    <string name="wear_gps_status_locating">Locating…</string>
+    <string name="wear_gps_status_synced">GPS Synced</string>
+    <string name="wear_gps_toggle">Auto GPS Sync</string>
+
+    <string name="wear_notification_channel_name">Camera Service</string>
+    <string name="wear_notification_channel_desc">Maintains BLE connection and GPS sync with camera</string>
+    <string name="wear_notification_title">AlphaPro Remote Active</string>
+    <string name="wear_notification_text">Connected to camera. Syncing location.</string>
+
+    <string name="wear_permission_title">Permissions Required</string>
+    <string name="wear_permission_desc">Bluetooth and Location permissions are required to connect to camera and sync GPS.</string>
+    <string name="wear_permission_grant">Grant Permissions</string>
+    <string name="wear_no_cameras_found">No cameras found. Ensure Bluetooth Pairing mode is active on camera.</string>
+</resources>

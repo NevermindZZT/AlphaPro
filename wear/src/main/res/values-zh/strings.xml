@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">AlphaPro 遥控</string>
+    <string name="wear_status_disconnected">未连接</string>
+    <string name="wear_status_connecting">正在连接…</string>
+    <string name="wear_status_connected">已连接</string>
+    <string name="wear_status_scanning">正在扫描…</string>
+    <string name="wear_status_ready">已就绪</string>
+
+    <string name="wear_btn_shutter">快门</string>
+    <string name="wear_btn_focus">对焦</string>
+    <string name="wear_btn_record_start">录像</string>
+    <string name="wear_btn_record_stop">停止</string>
+    <string name="wear_btn_connect">连接</string>
+    <string name="wear_btn_disconnect">断开</string>
+    <string name="wear_btn_scan">搜索相机</string>
+
+    <string name="wear_gps_status_disabled">GPS未启用</string>
+    <string name="wear_gps_status_locating">定位中…</string>
+    <string name="wear_gps_status_synced">GPS已同步</string>
+    <string name="wear_gps_toggle">自动GPS同步</string>
+
+    <string name="wear_notification_channel_name">相机连接服务</string>
+    <string name="wear_notification_channel_desc">保持与相机的蓝牙连接和GPS定位同步</string>
+    <string name="wear_notification_title">AlphaPro 遥控已激活</string>
+    <string name="wear_notification_text">已连接到相机，正在同步位置信息</string>
+
+    <string name="wear_permission_title">需要权限</string>
+    <string name="wear_permission_desc">需要蓝牙与位置权限以连接相机并同步地理位置。</string>
+    <string name="wear_permission_grant">授予权限</string>
+    <string name="wear_no_cameras_found">未发现相机。请确保相机已开启蓝牙配对模式。</string>
+</resources>

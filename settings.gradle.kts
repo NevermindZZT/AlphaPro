@@ -15,6 +15,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "AlphaPro"
 include(":app")
+include(":wear")
 include(":core:bluetooth")
 include(":core:location")
 include(":core:ptp")
